@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.104.2">
+    <!--   sweetalert2 알림 커스텀    -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.10/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.10/dist/sweetalert2.min.js"></script>
+
+    <title>Album example · Bootstrap v5.2</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+
+    <!-- CSS only -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+
+    <!--폰트 여기어때-->
+    <link href="https://webfontworld.github.io/goodchoice/Jalnan.css" rel="stylesheet">
+
+
+    <style>
+
+        /*Box 크기 체크용*/
+        /*.boxTest {*/
+        /*    background-color: #585858;*/
+        /*    border:3px solid red;*/
+        /*}*/
+
+        /*폰트 적용*/
+        * {
+            font-family: 'Jalnan';
+            font-size: medium;
+        }
+
+        /*메뉴바 적체 적용*/
+        .navBar {
+            width: 100%;
+            line-height: 300%;
+            text-align: center;
+            margin: 1% 0%;
+            border-radius: 3px;
+            background: rgb(52, 151, 218);
+            background: -webkit-linear-gradient(to right, #000000, #222222);
+            background: linear-gradient(to right, #000000, #222222);
+            box-shadow: 2px 3px 3px 2px rgba(101, 130, 138, 0.71), 0 5px 5px rgba(0, 0, 0, 0.22);
+            font-weight: 550;
+        }
+
+        /*메뉴바 카테고리*/
+        .textSize {
+            font-size: 1.5em;
+        }
+
+        /*메뉴바 프로젝트 */
+        .mainText {
+            font-size: 2em;
+        }
+
+        /*메뉴바 환영인사*/
+        .text-end {
+            font-weight: normal;
+            font-size: 1em;
+        }
+
+        /*유저 이름*/
+        .userName {
+            color: #27d7ff;
+            font-size: 1.5em;
+            text-decoration: underline;
+            text-underline-position:under;
+        }
+
+        #sidebar{
+            width: 13%;
+            line-height: 100%;
+            text-align: center;
+            margin: 1% 0% 0% 5%;
+            border-radius: 40px;
+            background: rgb(52, 151, 218, 0.6);
+            box-shadow: 2px 3px 3px 2px rgba(101, 130, 138, 0.71), 0 5px 5px rgba(0, 0, 0, 0.22);
+            font-weight: 550;
+        }
+
+        #alarmMark {
+            width: 5px;
+            height: 5px;
+            font-size:3px;
+            font-family: 'Nanum Gothic';
+            color: white;
+            line-height: 50px;
+            text-align: center;
+            background: red;
+            border: solid 2px grey;
+            border-radius: 12px;
+        }
+
+    </style>
+
+</head>
+<body>
+<!-- 네비바-->
+<header class="navBar boxTest p-3 text-bg-dark" th:fragment="nav">
+    <!--    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>-->
+    <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>-->
+    <!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.10.2/umd/popper.min.js" integrity="sha512-nnzkI2u2Dy6HMnzMIkh7CPd1KX445z38XIu4jG1jGw7x5tSL3VBjE44dY4ihMU1ijAQV930SPM12cCFrB18sVw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>-->
+
+    <!--    Jquery-->
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"
+            integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU="
+            crossOrigin="anonymous"></script>
+    <!--  알림 js  -->
+<!--    <script type="text/javascript" src="/js/swal.js"></script>-->
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+            <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none">
+                <svg class="bi me-2" width="40" height="32" role="img" aria-label="Bootstrap">
+                    <use xlink:href="#bootstrap"/>
+                </svg>
+            </a>
+            <!-- 메뉴-->
+            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="/" class="mainText nav-link px-2 text-white" >Main&emsp;&emsp;</a></li>
+                <li><a href="/list/" class="textSize nav-link px-2 text-white">게시판&emsp;&emsp;</a></li>
+                <li><a href="/alarm/" sec:authorize="isAuthenticated()" class="textSize nav-link px-2 text-white">알림&emsp;&emsp;</a></li>
+                <li><a href="/chat/rooms" sec:authorize="isAuthenticated()" class="textSize nav-link px-2 text-white">채팅방</a></li>
+            </ul>
+            <body>
+            <div id="messages"></div>
+            </body>
+            <!-- 로그인&회원가입-->
+            <div class="text-end">
+                <button type="button" class="btn btn-outline-light me-2" sec:authorize="!isAuthenticated()"
+                        onclick="location.href='/login'">Login
+                </button>
+                <button type="button" class="btn btn-warning" sec:authorize="!isAuthenticated()"
+                        onclick="location.href='/join'">Sign-up
+                </button>
+                <span class="userName" sec:authorize="isAuthenticated()" sec:authentication="name" id="myName">사용자</span>
+                <span class="text-white" sec:authorize="isAuthenticated()" >님 환영합니다✨</span>
+                <a type="button" class="btn btn-warning" th:href="@{/logout}" sec:authorize="isAuthenticated()">Logout</a>
+
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<!-- footer-->
+<footer class="py-3 my-4" th:fragment="footer">
+    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+        <!--        <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Home</a></li>-->
+        <!--        <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Features</a></li>-->
+        <!--        <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Pricing</a></li>-->
+        <!--        <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">FAQs</a></li>-->
+        <!--        <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">About</a></li>-->
+    </ul>
+    <p class="text-center text-muted">© 2025 CopyLight, <br>
+
+    </p>
+    <!-- JavaScript Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+            crossorigin="anonymous"></script>
+
+
+</footer>
+
+
+</body>
+
+</html>
